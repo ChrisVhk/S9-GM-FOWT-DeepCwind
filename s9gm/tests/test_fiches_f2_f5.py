@@ -232,3 +232,11 @@ def test_f6_selectionne_le_master_04_sans_valeur_reponse_ni_registre():
     assert "![" not in brut and "[[FIG" not in brut, "aucune figure de source dans une fiche publique (aucune n'est marquée usage public)"
     for lacune in ("DTU", "ROSCO", "Skaare"):
         assert lacune in t, f"lacune dite sobrement : {lacune}"
+
+
+def test_f1_confrontee_au_master_04_nomme_la_commande_du_cas_flottant_et_renvoie_a_f6():
+    """Confrontation de F1 au master 04 (30/11) : le cas flottant de référence appelle la commande Hywind, voulue par OC4 (§ 6) ;
+    F1 ne traite pas l'amortissement aérodynamique et renvoie à F6."""
+    t = re.sub(r"\s+", " ", (RACINE / "fiches" / "F1_Aero-regulation.md").read_text(encoding="utf-8"))
+    assert "DISCON_OC3Hywind" in t and "OC4" in t and "§ 6" in t
+    assert "(F6_Aerodynamique-amortissement-negatif.md)" in t
