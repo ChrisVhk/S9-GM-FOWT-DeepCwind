@@ -193,7 +193,7 @@ def test_le_formulaire_ne_donne_plus_un_seuil_unique_de_validite_pour_morison():
 
 
 def test_f6_est_publiee_et_liee_depuis_la_phase_2_l_index_et_l_enonce():
-    """Décision du 30/11 (E-127) : F6, tirée du master 04, « à lire avant la séance » de la phase 2."""
+    """Décision du 30/11 : F6, tirée du master 04, « à lire avant la séance » de la phase 2."""
     cible = FICHES["F6"].name
     index = (RACINE / "fiches" / "README.md").read_text(encoding="utf-8")
     ligne = next(l for l in index.split("\n") if l.startswith("| F6 "))

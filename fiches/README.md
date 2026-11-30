@@ -12,7 +12,7 @@ Cet index **pointe, il n'explique pas** : chaque ligne dit où se trouve aujourd
 | F3 | Hydrostatique | publiée | [`F3_Hydrostatique.md`](F3_Hydrostatique.md) |
 | F4 | Morison | publiée | [`F4_Morison.md`](F4_Morison.md) |
 | F5 | Hydrodynamique potentielle | publiée | [`F5_Hydrodynamique-potentielle.md`](F5_Hydrodynamique-potentielle.md) |
-| F6 | Aérodynamique et amortissement négatif | à venir | en attendant : voir la phase 2 ci-dessous |
+| F6 | Aérodynamique et amortissement négatif | publiée | [`F6_Aerodynamique-amortissement-negatif.md`](F6_Aerodynamique-amortissement-negatif.md) |
 | F7 | Caténaire statique | à venir | en attendant : voir la phase 4 ci-dessous |
 | F8 | Ancrage dynamique | à venir | en attendant : voir la phase 4 ci-dessous |
 | F9 | Fatigue de structure | publiée | [`F9_Fatigue-de-structure.md`](F9_Fatigue-de-structure.md) |
@@ -58,7 +58,7 @@ Cet index **pointe, il n'explique pas** : chaque ligne dit où se trouve aujourd
 | Notion | Où la lire |
 |---|---|
 | Excitation, masse ajoutée, amortissement de rayonnement, RAO, périodes propres | [F5](F5_Hydrodynamique-potentielle.md) |
-| Aérodynamique et amortissement négatif (F6, à venir) | en attendant : la rubrique « Théorie à lire » de la [phase 2](../seances/phase2/README.md#6-théorie-à-lire) |
+| Aérodynamique et amortissement négatif : signe selon la région, rôle de la commande, lecture des lâchers | [F6](F6_Aerodynamique-amortissement-negatif.md) ; [Formulaire, phase 2](FORMULAIRE.md) |
 | Hydrostatique et périodes propres | [F3](F3_Hydrostatique.md) ; [`s9gm/hydro.py`](../s9gm/hydro.py) (bloc Théorie du module) ; [Formulaire, phase 2](FORMULAIRE.md) |
 | Morison : coefficients, domaine de validité, efforts sur un membre | [F4](F4_Morison.md) ; [Formulaire, phase 2](FORMULAIRE.md) |
 

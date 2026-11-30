@@ -13,7 +13,7 @@ Simulations de référence, lâchers, étude de sensibilité par groupe. Volume 
 
 Prérequis : l'environnement installé en [séance 0a](../0a/README.md) (`openfast -v` → `OpenFAST-v5.0.0`, contrôleur compilé).
 
-**À lire avant la séance : F5 (Hydrodynamique potentielle), F6 (Aérodynamique et amortissement négatif)** — dès qu'elles sont publiées.
+**À lire avant la séance : [F5 (Hydrodynamique potentielle)](../../fiches/F5_Hydrodynamique-potentielle.md), [F6 (Aérodynamique et amortissement négatif)](../../fiches/F6_Aerodynamique-amortissement-negatif.md)**.
 
 **Où vit ce que vous produisez** : sous `results/` et `rendus/` (ignorés par git) ; `cas/`, `modeles/` et `seances/` se lisent et se lancent sans être modifiés.
 
@@ -268,4 +268,4 @@ Index de la théorie : [`fiches/README.md`](../../fiches/README.md).
 
 [F5 (Hydrodynamique potentielle)](../../fiches/F5_Hydrodynamique-potentielle.md) : excitation, masse ajoutée, amortissement, RAO, périodes propres.
 [F4 (Morison)](../../fiches/F4_Morison.md) : coefficients, domaine de validité, potentiel contre Morison.
-F6 (Aérodynamique et amortissement négatif) : *fiche à venir (master)*.
+[F6 (Aérodynamique et amortissement négatif)](../../fiches/F6_Aerodynamique-amortissement-negatif.md) : amortissement aérodynamique du flotteur, son signe selon la région, rôle de la commande, ce que montrent ou non les lâchers.

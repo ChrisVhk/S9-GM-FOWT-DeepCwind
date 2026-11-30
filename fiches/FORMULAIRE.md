@@ -49,6 +49,7 @@ Constantes du modèle (lues dans `main.fst`) : `g = 9,80665 m/s²`, `ρ_air = 1,
 | RAO : `x_j = A · RAO_j(ω)` ; `S_X = S · abs(RAO)²` (fiche F5) | m/m ou rad/m | phase relative à la houle à l'origine du repère ; houle d'une seule direction |
 | Oscillateur : `ω₀ = √(K/M)`, `ζ = B/(2√(KM))`, amplification à la résonance `1/(2ζ)`, décroissance par cycle `e^{−2πζ}` (fiche F5) | – | `M` comprend la masse ajoutée |
 | Keulegan–Carpenter `KC = u_max T / D` | – | choisit le régime inertie / traînée |
+| Amortissement de tangage ramené au moyeu : `C_x = (B_rad + B_visq)/L_HH² + ∂T/∂V`, `ζ_x = C_x / (2√(K_x M_x))` (fiche F6) | N·s/m | `∂T/∂V` dépend de la commande : positive sous le nominal, peut être négative au-dessus ; négative ne suffit pas à rendre `ζ_x` négatif |
 
 ## VERSO
 
