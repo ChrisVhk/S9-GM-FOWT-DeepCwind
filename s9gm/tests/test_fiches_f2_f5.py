@@ -1,4 +1,4 @@
-"""Fiches F2, F3, F5, F9 (fatigue de structure) et F10 (structures tubulaires), tirées des masters : liens de « Théorie à lire », déclaration du master,
+"""Fiches F2, F3, F4, F5, F6 (aérodynamique et amortissement négatif), F9 (fatigue de structure) et F10 (structures tubulaires), tirées des masters : liens de « Théorie à lire », déclaration du master,
 règles du public (R-8, R-9), formules lisibles sur GitHub. Écrits AVANT les fiches."""
 import os
 import re
@@ -10,14 +10,15 @@ from .conftest import RACINE
 
 FICHES = {"F2": RACINE / "fiches" / "F2_Houle-lineaire.md", "F3": RACINE / "fiches" / "F3_Hydrostatique.md", "F5": RACINE / "fiches" / "F5_Hydrodynamique-potentielle.md",
           "F9": RACINE / "fiches" / "F9_Fatigue-de-structure.md", "F10": RACINE / "fiches" / "F10_Structures-tubulaires.md",
-          "F4": RACINE / "fiches" / "F4_Morison.md"}
+          "F4": RACINE / "fiches" / "F4_Morison.md", "F6": RACINE / "fiches" / "F6_Aerodynamique-amortissement-negatif.md"}
 PHASE = {"F2": RACINE / "seances" / "phase1" / "README.md", "F3": RACINE / "seances" / "0b" / "README.md", "F5": RACINE / "seances" / "phase2" / "README.md",
          "F9": RACINE / "seances" / "phase3" / "README.md", "F10": RACINE / "seances" / "phase5" / "README.md",
-         "F4": RACINE / "seances" / "phase2" / "README.md"}
+         "F4": RACINE / "seances" / "phase2" / "README.md", "F6": RACINE / "seances" / "phase2" / "README.md"}
 MASTER = "Cours/OFFSHORE_Structures-Fondations/01_Houle-et-hydrodynamique-des-flotteurs.md"
 MASTER2 = "Cours/OFFSHORE_Structures-Fondations/02_Fatigue-et-structures-tubulaires.md"
 MASTER3 = "Cours/OFFSHORE_Structures-Fondations/03_Morison-et-efforts-sur-elements-elances.md"
-MASTER_DE = {"F2": MASTER, "F3": MASTER, "F5": MASTER, "F9": MASTER2, "F10": MASTER2, "F4": MASTER3}
+MASTER4 = "Cours/OFFSHORE_Structures-Fondations/04_Aero-amortissement-des-flotteurs.md"
+MASTER_DE = {"F2": MASTER, "F3": MASTER, "F5": MASTER, "F9": MASTER2, "F10": MASTER2, "F4": MASTER3, "F6": MASTER4}
 # motifs scindés en deux littéraux : le test ne doit pas se déclarer lui-même fautif (R-9)
 INTERDIT = re.compile(r"(?<![0-9A-Za-z.])E-\d{2,3}\b|_Cou" "lisses|\bcou" "lisses/|ENSM-Ensei" "gnement|_Rese" "rve/|dépôt d.ensei" "gnement|à comp" "léter", re.I)
 
@@ -63,8 +64,9 @@ def test_la_theorie_a_lire_pointe_vers_la_fiche(nom):
 
 
 def test_les_autres_fiches_restent_annoncees():
-    section = PHASE["F5"].read_text(encoding="utf-8").split("## 6. Théorie à lire", 1)[1]
-    assert "F6" in section and "fiche à venir" in section, "F6 reste « à venir »"
+    """F6 publiée le 30/11 : seules F7 et F8 restent « à venir » (phase 4)."""
+    section = (RACINE / "seances" / "phase4" / "README.md").read_text(encoding="utf-8").split("## 6. Théorie à lire", 1)[1]
+    assert "F7" in section and "F8" in section and "fiche à venir" in section, "F7 et F8 restent « à venir »"
 
 
 def test_enonce_et_formulaire_connaissent_les_fiches():
@@ -73,7 +75,7 @@ def test_enonce_et_formulaire_connaissent_les_fiches():
         assert f"fiches/{f.name}" in enonce, nom
     assert "Une seule existe à ce jour" not in enonce
     form = (RACINE / "fiches" / "FORMULAIRE.md").read_text(encoding="utf-8")
-    assert "fiche F2" in form and "fiche F3" in form and "fiche F5" in form and "fiche F9" in form and "fiche F10" in form and "fiche F4" in form
+    assert "fiche F2" in form and "fiche F3" in form and "fiche F5" in form and "fiche F9" in form and "fiche F10" in form and "fiche F4" in form and "fiche F6" in form
 
 
 def test_la_seance_0b_etape_3_3_renvoie_a_f3_et_l_index_la_donne_publiee():
@@ -170,7 +172,7 @@ def test_f4_est_publiee_et_liee_depuis_les_trois_phases_ou_elle_intervient():
     enonce = (RACINE / "ENONCE.md").read_text(encoding="utf-8")
     ligne_e = next(l for l in enonce.split("\n") if "F4" in l and "Morison" in l and l.startswith("|"))
     assert "F4_Morison.md" in ligne_e and "phase 2" in ligne_e.lower(), ligne_e
-    assert "Six existent" not in enonce and "Sept existent" in enonce  # correction triviale : sens de l'assertion sur le décompte
+    assert "Six existent" not in enonce  # le décompte à jour est contrôlé par le test de F6
 
 
 def test_f4_expose_les_seuils_sans_en_recommander_aucun_et_ne_cite_aucune_valeur_du_projet():
@@ -188,3 +190,45 @@ def test_le_formulaire_ne_donne_plus_un_seuil_unique_de_validite_pour_morison():
     form = (RACINE / "fiches" / "FORMULAIRE.md").read_text(encoding="utf-8")
     ligne = next(l for l in form.split("\n") if l.startswith("| Morison (cylindre fin)"))
     assert "fiche F4" in ligne and "valable si `D/λ_houle < 0,2`" not in ligne, ligne
+
+
+def test_f6_est_publiee_et_liee_depuis_la_phase_2_l_index_et_l_enonce():
+    """Décision du 30/11 (E-127) : F6, tirée du master 04, « à lire avant la séance » de la phase 2."""
+    cible = FICHES["F6"].name
+    index = (RACINE / "fiches" / "README.md").read_text(encoding="utf-8")
+    ligne = next(l for l in index.split("\n") if l.startswith("| F6 "))
+    assert "publiée" in ligne and cible in ligne, ligne
+    assert "(F6, à venir)" not in index, "l'index annonce encore F6 « à venir »"
+    p2 = PHASE["F6"].read_text(encoding="utf-8")
+    avant = next(l for l in p2.split("\n") if l.startswith("**À lire avant la séance"))
+    assert f"(../../fiches/{cible})" in avant and "(../../fiches/F5_Hydrodynamique-potentielle.md)" in avant, avant
+    assert "dès qu'elles sont publiées" not in avant, avant
+    section = p2.split("## 6. Théorie à lire", 1)[1].split("\n## ", 1)[0]
+    assert "fiche à venir" not in section, section
+    enonce = (RACINE / "ENONCE.md").read_text(encoding="utf-8")
+    ligne_e = next(l for l in enonce.split("\n") if l.startswith("|") and "F6" in l)
+    assert f"fiches/{cible}" in ligne_e and "Phase 2" in ligne_e, ligne_e
+    assert "Huit existent" in enonce and "Sept existent" not in enonce
+
+
+def test_f6_selectionne_le_master_04_sans_valeur_reponse_ni_registre():
+    """R-8 : aucune période propre ni taux d'amortissement du DeepCwind, aucun chiffre de la bande passante dérivée par le master,
+    aucune valeur de Coulling (ARB-OSF-074, option 1 : le sens et les conditions, sans valeur) ; R-9 : aucun numéro de registre."""
+    brut = FICHES["F6"].read_text(encoding="utf-8")
+    t = re.sub(r"\s+", " ", brut)
+    assert "sections" in t.split("-->", 2)[1] and "§ 7.3" not in t.split("-->", 2)[1]
+    # les deux amortissements ne sont pas fondus (master § 0.3)
+    assert re.search(r"erreur de vitesse", t) and re.search(r"tangage du flotteur", t)
+    assert "∂T/∂V" in t or "\\partial T/\\partial V" in t
+    for canal in ("PtfmPitch", "PtfmSurge", "TwrBsMyt"):
+        assert canal in t, canal
+    assert "lâcher" in t and "sans vent" in t
+    # bande passante du master § 7.3 et périodes du DeepCwind : absentes
+    assert not re.search(r"\b(0,0318|0,0238|0,0335|0,0310|0,0329|0,0280|0,0241|0,0243|0,037|0,0308|0,034|26,8|32,5|26,9|17,5|106,7|107)\b", t)
+    assert not re.search(r"0,2\s*rad/s", t)
+    # Coulling : ni « 1 % » ni « 3 % » ni écart en points
+    assert not re.search(r"(?<![\d,])[13]\s?%", t) and "points de pourcentage" not in t
+    assert not re.search(r"ARB-|INV-|\bE-\d", t), "aucun numéro de registre"
+    assert "![" not in brut and "[[FIG" not in brut, "aucune figure de source dans une fiche publique (aucune n'est marquée usage public)"
+    for lacune in ("DTU", "ROSCO", "Skaare"):
+        assert lacune in t, f"lacune dite sobrement : {lacune}"
