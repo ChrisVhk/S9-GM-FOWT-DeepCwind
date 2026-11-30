@@ -249,6 +249,8 @@ Sur l'IEA 15 MW, mêmes données et hypothèses que ci-dessus. Corrigé :
   DBEMT (`Wake_Mod=2`)** — le modèle dynamique du sillage n'est pas actif. En vent turbulent ou
   en régime transitoire rapide (échelon de F02), la réponse aérodynamique instantanée peut
   différer d'un calcul DBEMT ou d'une mesure réelle (cf `cas/README.md`).
+- L'**amortissement aérodynamique** d'une éolienne flottante (son signe selon la région, le rôle de la commande)
+  n'est pas traité ici : voir la fiche [F6](F6_Aerodynamique-amortissement-negatif.md).
 - Le `Ct ≈ 0,8` de l'estimation de poussée est un ordre de grandeur usuel, **pas une valeur tirée d'une table
   `Ct(λ,β)` du modèle** (sortie `RtAeroCt` d'AeroDyn). La courbe `Cp(λ)` à calage nul, elle, est calculée sur le
   modèle du dépôt (section « Region 1½ ») ; seul le calage 0° est couvert, pas `Cp(λ, β)` complète.
@@ -296,4 +298,7 @@ Sur l'IEA 15 MW, mêmes données et hypothèses que ci-dessus. Corrigé :
 - `modeles/oc4_rtest/5MW_Baseline/ServoData/DISCON/DISCON.F90` (`VS_CtInSp`, `VS_Rgn2Sp`,
   `VS_Rgn2K`) — seuils des régions 1½ et 2 et loi de couple de Region 2 effectivement utilisés dans ce dépôt ; `modeles/oc4_rtest/5MW_OC4Semi_WSt_WavesWN/
   NRELOffshrBsline5MW_OC4DeepCwindSemi_ServoDyn.dat` pour les paramètres ServoDyn du cas flottant
-  de référence.
+  de référence. Ce cas flottant appelle, lui, la commande `DISCON_OC3Hywind` (mêmes seuils des régions 1½ et 2,
+  mais gains de calage réduits, couple constant en Region 3 et pente de Region 2½ différente), comme le prévoit
+  la définition OC4 du semi-submersible (A. Robertson *et al.*, NREL/TP-5000-60601, 2014, § 6) : voir la fiche
+  [F6](F6_Aerodynamique-amortissement-negatif.md).
