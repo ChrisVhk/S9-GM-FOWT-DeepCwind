@@ -78,7 +78,7 @@ Le flotteur tangue vers le vent ; le vent relatif augmente ; pour tenir la vites
 
 - **Baisser les gains, sans les annuler** (Jonkman, 2008, sur la barge) : on rapproche le système de la boucle ouverte, qui est le plafond. Sans gains de calage, l'erreur de vitesse a un amortissement **négatif** ; avec des gains trop réduits, tangage, vitesse et puissance varient beaucoup plus. Le réglage est un compromis, propre à chaque flotteur.
 - **Placer la fréquence de la commande** (Larsen et Hanson, 2007) : trop rapide, la commande excite la tour flottante ; trop lente, elle laisse dériver la vitesse du rotor. Ils retiennent une fréquence sous celle du mode critique. Contrepartie : la vitesse du rotor et la puissance varient bien plus que sur une machine posée.
-- **Couple constant en Région 3** : choix habituel en flottant ; il supprime le terme négatif de l'erreur de vitesse, pas celui du flotteur.
+- **Couple constant en Région 3** : choix habituel en flottant ; il supprime le terme négatif de l'erreur de vitesse ; d'après Jonkman (2008), sans simulation, il n'améliorerait pas le tangage de la barge.
 
 ### La commande du DeepCwind dans le modèle du projet
 
@@ -115,7 +115,7 @@ Comparer deux lignes demande de garder tous les autres réglages identiques : co
 Les nombres ci-dessous sont **publiés** pour d'autres flotteurs que le vôtre ; refaites la démarche avec vos propres données.
 
 - **Unités** : une fréquence en Hz se convertit par `ω = 2πf`. Pour la barge de Jonkman (2008), le tangage à 0,5420 rad/s fait 0,0863 Hz, dans la bande de houle usuelle ; la commande de base à 0,6 rad/s fait 0,0955 Hz : un peu **plus rapide** que le tangage.
-- **Vitesse du moyeu** : pour un tangage d'amplitude `ξ_a` à la pulsation `ω`, la vitesse du moyeu vaut au plus `L_HH ξ_a ω`. Avec `L_HH ≈ 90 m`, 5° (0,0873 rad) et 0,5420 rad/s : `90 × 0,0873 × 0,5420 ≈ 4,3 m/s` (Jonkman donne ≈ 4,26 m/s sans écrire `L_HH`). Avec de telles vitesses, la commande passe sans cesse d'un côté à l'autre du nominal.
+- **Vitesse du moyeu** : pour un tangage d'amplitude `ξ_a` à la pulsation `ω`, la vitesse du moyeu vaut au plus `L_HH ξ_a ω`. Avec `L_HH ≈ 90 m`, 5° (0,0873 rad) et 0,5420 rad/s : `90 × 0,0873 × 0,5420 ≈ 4,3 m/s` (Jonkman donne ≈ 4,26 m/s sans écrire `L_HH`). Avec de telles amplitudes, d'après Jonkman (2008), la commande passe sans cesse d'un côté à l'autre du nominal, sauf aux vents moyens extrêmes.
 - **Bornes** : pour la barge, la borne fermée idéale descend sous −10 % juste au-dessus du nominal, la boucle ouverte reste positive et presque plate, vers 13 %, en Région 3 (Jonkman, 2008). Ces valeurs disent l'**écart possible** entre deux comportements de la commande, pas la valeur pour un autre flotteur.
 - **Signe** : `ζ_x` devient négatif seulement si `−∂T/∂V` dépasse le terme hydrodynamique ramené au moyeu, `(B_Radiation + B_Viscous)/L_HH²`. Écrivez les deux termes avant de conclure.
 
