@@ -223,8 +223,8 @@ def test_f6_selectionne_le_master_04_sans_valeur_reponse_ni_registre():
     for canal in ("PtfmPitch", "PtfmSurge", "TwrBsMyt"):
         assert canal in t, canal
     assert "lâcher" in t and "sans vent" in t
-    # bande passante du master § 7.3 et périodes du DeepCwind : absentes
-    assert not re.search(r"\b(0,0318|0,0238|0,0335|0,0310|0,0329|0,0280|0,0241|0,0243|0,037|0,0308|0,034|26,8|32,5|26,9|17,5|106,7|107)\b", t)
+    # bande passante du master § 7.3 et périodes de Coulling : absentes ; les fréquences publiées d'OC4 et d'OC5 sont permises (décision du 30/11)
+    assert not re.search(r"\b(0,0318|0,0238|0,0335|0,0310|0,0329|0,0280|0,0241|0,0243|0,034|26,8|26,9|17,5|106,7|107)\b", t)
     assert not re.search(r"0,2\s*rad/s", t)
     # Coulling : ni « 1 % » ni « 3 % » ni écart en points
     assert not re.search(r"(?<![\d,])[13]\s?%", t) and "points de pourcentage" not in t
@@ -240,3 +240,17 @@ def test_f1_confrontee_au_master_04_nomme_la_commande_du_cas_flottant_et_renvoie
     t = re.sub(r"\s+", " ", (RACINE / "fiches" / "F1_Aero-regulation.md").read_text(encoding="utf-8"))
     assert "DISCON_OC3Hywind" in t and "OC4" in t and "§ 6" in t
     assert "(F6_Aerodynamique-amortissement-negatif.md)" in t
+
+
+def test_f6_cite_les_frequences_de_tangage_publiees_avec_leur_source_et_leur_condition():
+    """Décision du 30/11 (22 h 57) : F6 cite les fréquences de tangage publiées du DeepCwind, avec leur source et leur condition
+    (OC4 : définition de calcul, valeur sans condition rattachée ; OC5 : lâcher de la maquette en bassin), renvoie aux périodes de
+    référence de la phase 2 et les distingue de ce que les élèves mesurent ; aucune valeur dérivée par le master (§ 7.3)."""
+    t = re.sub(r"\s+", " ", FICHES["F6"].read_text(encoding="utf-8"))
+    assert "0,037 Hz" in t and "0,0308 Hz" in t and "32,5 s" in t
+    bloc = t.split("0,037 Hz", 1)[1][:900]
+    assert "OC4" in t.split("0,037 Hz", 1)[0][-400:] + bloc and "OC5" in bloc
+    assert re.search(r"définition de calcul", bloc) and re.search(r"lâcher", bloc) and re.search(r"bassin", bloc)
+    assert "(../data/periodes_lacher_reference.md)" in t
+    assert re.search(r"pas (celles|la fréquence|les fréquences) du modèle", t), "valeurs publiées distinguées de celles du modèle lancé"
+    assert "0,0318" not in t
