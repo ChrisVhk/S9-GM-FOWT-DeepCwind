@@ -189,10 +189,12 @@ def test_l_index_existe_et_reference_toutes_les_fiches():
             assert f.name in cibles, f"{f.name} absente de l'index"
 
 
-def test_les_fiches_a_venir_figurent_avec_leur_emplacement_provisoire():
+def test_toutes_les_fiches_sont_publiees_a_l_index():
+    """F7 et F8 publiées le 01/12 : les dix fiches figurent à l'index comme publiées, aucune « à venir »."""
     t = texte(INDEX)
-    for fiche in ("F7", "F8"):      # F3 publiée depuis le 15/10, F9 et F10 depuis le 28/10, F4 depuis le 29/10, F6 depuis le 30/11
-        assert re.search(rf"{fiche}.*à venir", t), fiche
+    for n in range(1, 11):
+        ligne = next(l for l in t.split("\n") if l.startswith(f"| F{n} "))
+        assert "publiée" in ligne and "à venir" not in ligne, ligne
 
 
 def test_le_readme_racine_et_chaque_consigne_renvoient_a_l_index():
