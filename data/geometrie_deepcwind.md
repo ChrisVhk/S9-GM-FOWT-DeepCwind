@@ -55,7 +55,7 @@ flotteur n'a pas changé entre OC4 et OC5, seule la turbine diffère, cf la mêm
 | Inertie en tangage (autour du CM) | 8,2236×10⁹ kg·m² |
 | Inertie en lacet (autour du CM) | 1,3612×10¹⁰ kg·m² |
 
-## Ancrage (Tableau 3-13)
+## Ancrage (Tableau 3-13 d'OC5 : lignes des essais en bassin)
 
 | Grandeur | Valeur |
 |---|---|
@@ -69,6 +69,30 @@ flotteur n'a pas changé entre OC4 et OC5, seule la turbine diffère, cf la mêm
 | Masse linéique | 125,4-125,8 kg/m (selon la ligne) |
 | Raideur axiale équivalente (EA) | 7,46-7,52×10⁸ N (selon la ligne) |
 | Prétension (à l'équilibre, position non déplacée) | 1,107-1,148×10⁶ N (selon la ligne) |
+
+**Deux jeux de données de ligne.** Le tableau ci-dessus décrit les lignes **réellement installées pour les essais** en bassin
+(définition OC5). Le modèle du dépôt, dont `s9gm.ancrage.lire_moordyn` lit le fichier MoorDyn, suit la définition de calcul
+**OC4** (Robertson *et al.*, 2014, NREL/TP-5000-60601, tableau 5-1) : comparez vos lectures du fichier à OC4, pas à OC5.
+
+| Grandeur | OC4 (modèle du dépôt) |
+|---|---|
+| Ancres, chaumards, nombre de lignes | comme OC5 |
+| Longueur non tendue | 835,5 m dans OC4 ; **835,35 m dans les fichiers du modèle** (voir ci-dessous) |
+| Diamètre | 0,0766 m |
+| Masse linéique | 113,35 kg/m |
+| Raideur axiale EA | 7,536×10⁸ N |
+
+Le diamètre équivalent d'OC5 (0,137-0,140 m) n'est pas une grandeur de même nature que celui d'OC4 : ne concluez pas à une
+erreur de lecture.
+
+**Longueur : 835,35 m contre 835,5 m.** Les fichiers MoorDyn et MAP du modèle emploient 835,35 m ; OC4 et OC5 écrivent
+835,5 m. Aucune source disponible ne donne 835,35 m : son origine est non documentée. L'écart change l'effort horizontal
+des lignes au repos d'environ 1 %.
+
+**Orientation de la première ligne : nommez toujours le repère.** OC4 place une ligne « selon l'axe −X » ; OC5 écrit
+« selon l'axe +X », vraisemblablement dans le repère du bassin, tourné de 180° par rapport à celui des simulations
+(hypothèse : la disposition physique est la même). Dans le fichier MoorDyn du modèle, la ligne 2 a son ancre en
+(−837,6 ; 0) : c'est la ligne amont quand la houle va vers +X.
 
 **Charge de rupture de la ligne : OUVERT.** Aucune des sources actuellement en main ne la donne
 directement — à compléter (LOT H si le document FEAMooring ou un manuel de ligne de mouillage est

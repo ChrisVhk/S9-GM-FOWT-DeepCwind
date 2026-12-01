@@ -17,7 +17,7 @@ Extrêmes (ULS) et ancrage. Volume indicatif : 12 h. Rendu : **R4**.
 
 Prérequis : l'environnement installé en [séance 0a](../0a/README.md) (`openfast -v` → `OpenFAST-v5.0.0`, contrôleur compilé).
 
-**À lire avant la séance : F7 (Caténaire statique)** — dès qu'elle est publiée.
+**À lire avant la séance : [F7 (Caténaire statique)](../../fiches/F7_Catenaire-statique.md)** ; F8 (Ancrage dynamique) pour les étapes 3 à 5.
 
 **Où vit ce que vous produisez** : sous `results/` et `rendus/` (ignorés par git) ; `cas/`, `modeles/` et `seances/` se lisent et se lancent sans être modifiés.
 
@@ -29,7 +29,7 @@ Les valeurs entre `<…>` sont **vos choix** ou ceux de l'enseignant : la consig
 ### Étape 1 — Votre copie du squelette `s9gm.ancrage`, et les tests qui doivent passer
 
 `s9gm/ancrage.py` est un **squelette** : `poids_immerge`, `lire_moordyn`, `systeme_lignes` et `courbe_deport` sont écrits ; deux fonctions sont à programmer par vous : `catenaire_elastique` (effort au chaumard d'une caténaire élastique) et `raideur_horizontale`
-(le bloc « Théorie » du module donne le modèle, le domaine de validité et ce qu'il ne permet pas de conclure). Le fichier du dépôt ne se modifie pas : vous travaillez sur **une copie sous `results/`**.
+(le bloc « Théorie » du module donne le modèle, le domaine de validité et ce qu'il ne permet pas de conclure ; la caténaire inextensible, la raideur d'une ligne et du système sont dans la [fiche F7](../../fiches/F7_Catenaire-statique.md)). Le fichier du dépôt ne se modifie pas : vous travaillez sur **une copie sous `results/`**.
 
 ```bash
 s9gm copie ancrage
@@ -279,4 +279,4 @@ La démarche générale, du `.outb` aux statistiques, aux figures et au DEL, est
 
 Index de la théorie : [`fiches/README.md`](../../fiches/README.md).
 
-F7 (Caténaire statique), F8 (Ancrage dynamique) : *fiche à venir (master)*. Pour le rainflow, Miner et le DEL appliqués à la tension de chaumard : [F9 — Fatigue de structure](../../fiches/F9_Fatigue-de-structure.md).
+[F7 — Caténaire statique](../../fiches/F7_Catenaire-statique.md) (caténaire inextensible, longueur posée, raideur d'une ligne et du système, domaine du quasi-statique). F8 (Ancrage dynamique) : *fiche à venir (master)*. Pour le rainflow, Miner et le DEL appliqués à la tension de chaumard : [F9 — Fatigue de structure](../../fiches/F9_Fatigue-de-structure.md).

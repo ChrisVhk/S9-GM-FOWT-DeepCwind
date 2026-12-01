@@ -24,7 +24,8 @@ modèle public (`lire_moordyn`) : une seule source par grandeur.
    limite de la ligne inextensible (caténaire classique) et vérifier que l'effort élastique en est très proche pour
    une raideur grande ; l'effort vertical au chaumard est de l'ordre du poids de la partie suspendue.
 4. **Ce que le modèle ne permet pas de conclure** — la réponse dynamique d'une ligne (masse ajoutée, amortissement,
-   frottement de fond, ondes de tension) : un ancrage chargé vite se comporte autrement que la courbe quasi-statique.
+   ondes de tension) : un ancrage chargé vite se comporte autrement que la courbe quasi-statique. Le frottement de fond,
+   que ce squelette omet, est aussi un effet statique : il change peu l'effort au chaumard, beaucoup la tension à l'ancre.
 5. **Renvois** — fiche F7 (caténaire statique) ; `data/geometrie_deepcwind.md` (ancrage) ; MoorDyn et MAP++ (modèles
    de référence) ; `seances/phase4/README.md`.
 
@@ -40,7 +41,9 @@ modèle public (`lire_moordyn`) : une seule source par grandeur.
    en fonction du décalage. **Domaine de validité** : petits mouvements pour la raideur (linéarisation) ; la courbe effort/déport
    est non linéaire mais statique, sans effet du déport sur la hauteur du chaumard.
 3. **Ordre de grandeur attendu** — la méthode : au décalage nul, la somme des efforts horizontaux est nulle (symétrie) ;
-   un décalage vers une ligne la tend et détend les autres ; la raideur de la courbe croît avec le décalage.
+   un décalage tend la ou les lignes dont il éloigne le chaumard et détend les autres ; la raideur croît vite quand une
+   ligne isolée se tend seule, mais dans le sens opposé elle peut baisser d'abord avant de remonter : tracez la courbe
+   dans les deux sens.
 4. **Ce que le modèle ne permet pas de conclure** — que la raideur statique soit celle qui s'applique aux mouvements de
    houle (dynamique de la ligne) ni que la plateforme n'oscille pas verticalement ou en tangage.
 5. **Renvois** — fiche F7 (caténaire statique) ; fiche F8 (ancrage dynamique : MoorDyn contre quasi-statique) ;

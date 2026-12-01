@@ -70,7 +70,9 @@ Test de bon sens : une sinusoïde d'étendue et de fréquence connues doit redon
 
 | Relation | Domaine / piège |
 |---|---|
-| Ligne caténaire (partie suspendue) : tension en tête `T = H + w·h` | `H` : tension horizontale, `w` : poids linéique **immergé**, `h` : hauteur de la tête au-dessus du fond ; ligne partiellement posée au fond seulement |
+| Ligne caténaire (partie suspendue) : tension en tête `T = H + w·h` (fiche F7) | `H` : tension horizontale, `w` : poids linéique **immergé**, `h` : hauteur de la tête au-dessus du fond ; ligne partiellement posée au fond seulement ; **tension effective, ligne inextensible** (la tension de paroi et l'allongement élastique en diffèrent peu) |
+| Effort vertical au chaumard : `V = w · L_s` ; raideur d'une ligne `k = dH/dX` (fiche F7) | `L_s` : longueur suspendue ; la raideur du système projette celles des lignes et peut baisser d'abord dans un sens de déport |
+| Tension de calcul d'une ligne (ELU) : `T_d = γ_mean · T_c,mean + γ_dyn · T_c,dyn`, critère `S_C > T_d` (fiche F8) | facteurs `γ` et capacité `S_C` lus dans la norme, avec son édition et sa section ; `T_c,dyn` demande une tension **dynamique** |
 | Extrême d'une grandeur : maximum sur **plusieurs réalisations** de vent | un maximum d'une seule réalisation n'est pas un extrême de dimensionnement |
 
 ### Phase 5 — Structures tubulaires (tour, flotteur)
