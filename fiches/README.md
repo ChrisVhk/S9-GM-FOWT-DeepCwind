@@ -14,7 +14,7 @@ Cet index **pointe, il n'explique pas** : chaque ligne dit où se trouve aujourd
 | F5 | Hydrodynamique potentielle | publiée | [`F5_Hydrodynamique-potentielle.md`](F5_Hydrodynamique-potentielle.md) |
 | F6 | Aérodynamique et amortissement négatif | publiée | [`F6_Aerodynamique-amortissement-negatif.md`](F6_Aerodynamique-amortissement-negatif.md) |
 | F7 | Caténaire statique | publiée | [`F7_Catenaire-statique.md`](F7_Catenaire-statique.md) |
-| F8 | Ancrage dynamique | à venir | en attendant : voir la phase 4 ci-dessous |
+| F8 | Ancrage dynamique | publiée | [`F8_Ancrage-dynamique.md`](F8_Ancrage-dynamique.md) |
 | F9 | Fatigue de structure | publiée | [`F9_Fatigue-de-structure.md`](F9_Fatigue-de-structure.md) |
 | F10 | Structures tubulaires | publiée | [`F10_Structures-tubulaires.md`](F10_Structures-tubulaires.md) |
 | Formulaire | Relations par phase (rappel, sans valeurs) | publié | [`FORMULAIRE.md`](FORMULAIRE.md) |
@@ -75,7 +75,7 @@ Cet index **pointe, il n'explique pas** : chaque ligne dit où se trouve aujourd
 | Notion | Où la lire |
 |---|---|
 | Caténaire statique, longueur posée, raideur d'une ligne et du système, domaine du quasi-statique | [F7](F7_Catenaire-statique.md) ; [`s9gm/ancrage.py`](../s9gm/ancrage.py) (bloc Théorie du module, caténaire élastique) ; [Formulaire, phase 4](FORMULAIRE.md) |
-| Ancrage dynamique, tension de chaumard (F8, à venir) | en attendant : la rubrique « Théorie à lire » de la [phase 4](../seances/phase4/README.md#6-théorie-à-lire) |
+| Ancrage dynamique, tension de chaumard, MoorDyn contre quasi-statique, état limite ultime d'une ligne | [F8](F8_Ancrage-dynamique.md) ; [Formulaire, phase 4](FORMULAIRE.md) |
 | Rainflow, Miner et DEL appliqués à la tension de chaumard `FAIRTEN` | [F9](F9_Fatigue-de-structure.md) ; [`s9gm/fatigue.py`](../s9gm/fatigue.py) |
 
 ## Phase 5

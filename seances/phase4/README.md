@@ -17,7 +17,7 @@ Extrêmes (ULS) et ancrage. Volume indicatif : 12 h. Rendu : **R4**.
 
 Prérequis : l'environnement installé en [séance 0a](../0a/README.md) (`openfast -v` → `OpenFAST-v5.0.0`, contrôleur compilé).
 
-**À lire avant la séance : [F7 (Caténaire statique)](../../fiches/F7_Catenaire-statique.md)** ; F8 (Ancrage dynamique) pour les étapes 3 à 5.
+**À lire avant la séance : [F7 (Caténaire statique)](../../fiches/F7_Catenaire-statique.md)** ; [F8 (Ancrage dynamique)](../../fiches/F8_Ancrage-dynamique.md) pour les étapes 3 à 5.
 
 **Où vit ce que vous produisez** : sous `results/` et `rendus/` (ignorés par git) ; `cas/`, `modeles/` et `seances/` se lisent et se lancent sans être modifiés.
 
@@ -120,6 +120,7 @@ lancer.lancer_serie(dossiers, coeurs=<votre nombre de coeurs>, journal=RESULTS /
 
 ### Étape 3 — Extrêmes et charge de rupture de la ligne (point 2)
 
+Ce que sont `FAIRTEN` et la règle de vérification d'une ligne (tension de calcul, capacité, norme à lire) : [fiche F8](../../fiches/F8_Ancrage-dynamique.md).
 Pour chaque cas : le maximum de chaque tension de chaumard, celui du moment en pied de tour, les mouvements maximaux du flotteur ; puis le rapport de la tension maximale à la **charge de rupture de la ligne** divisée par le **coefficient de sécurité que vous retenez**.
 **La charge de rupture de la ligne n'est pas dans ce dépôt** : `data/geometrie_deepcwind.md` la déclare ouverte, et aucune source locale ne la donne. **Vous la justifiez avec la norme** : la charge de rupture (nature de la chaîne, diamètre, classe, formule ou tableau de la norme, avec son édition et sa page) **et** le coefficient de sécurité (norme d'ancrage, classe de conséquence), comme vous l'avez fait pour `IECturbc`. Une valeur sans source se marque « hypothèse ». Ce qui est noté est la justification et la source, pas le nombre.
 
@@ -162,7 +163,7 @@ une seule graine par cas ne donne pas un extrême de dimensionnement, dites ce q
 ### Étape 4 — Comparer la tension de chaumard de MoorDyn à l'approche quasi-statique (point 3, tous les groupes)
 
 La tension quasi-statique est celle que donne la caténaire élastique de votre `ancrage.catenaire_elastique` à **chaque pas de temps**, pour la position du chaumard que donne le mouvement du flotteur : elle ne connaît ni l'inertie de la ligne, ni sa traînée, ni son amortissement. **Approximation à dire** : seules les **translations** du flotteur déplacent le chaumard
-ici ; les rotations (tangage, roulis, lacet) sont négligées. Le calcul se fait pour la première ligne du fichier MoorDyn = `FAIRTEN1`, etc. (même ordre).
+ici ; les rotations (tangage, roulis, lacet) sont négligées. Le calcul se fait pour la première ligne du fichier MoorDyn = `FAIRTEN1`, etc. (même ordre). Ce que la dynamique des lignes ajoute, et ce que les sources en ont mesuré sur le DeepCwind : [fiche F8](../../fiches/F8_Ancrage-dynamique.md).
 
 ```python
 import sys
@@ -210,7 +211,7 @@ print(comparaison.round(3).to_string(index=False))
 
 ### Étape 5 — Groupe centre : MoorDyn contre MAP++ sur le même cas extrême (point 3)
 
-Le groupe centre relance le **même cas extrême** avec l'ancrage quasi-statique (MAP++), toutes choses égales par ailleurs, et compare les tensions. **Correspondance des canaux, établie** : MAP++ nomme les trois tensions de chaumard `T[1]`, `T[2]`, `T[3]`, et `T[i]` correspond à `FAIRTEN` *i* de MoorDyn (`T[1]` ↔ `FAIRTEN1`, `T[2]` ↔ `FAIRTEN2`, `T[3]` ↔ `FAIRTEN3`).
+Le groupe centre relance le **même cas extrême** avec l'ancrage quasi-statique (MAP++), toutes choses égales par ailleurs, et compare les tensions au chaumard : `ANCHTEN` de MoorDyn et la tension à l'ancre de MAP++ ne sont pas comparables (frottement de fond différent, [fiche F8](../../fiches/F8_Ancrage-dynamique.md)). **Correspondance des canaux, établie** : MAP++ nomme les trois tensions de chaumard `T[1]`, `T[2]`, `T[3]`, et `T[i]` correspond à `FAIRTEN` *i* de MoorDyn (`T[1]` ↔ `FAIRTEN1`, `T[2]` ↔ `FAIRTEN2`, `T[3]` ↔ `FAIRTEN3`).
 La raison : le fichier MAP ne décrit qu'**une** ligne (celle du chaumard à 60°) et la répète par `repeat 240 120` ; MAP++ numérote la première répétition à +120° (cap 180°, ligne 2 de MoorDyn) et la seconde à +240° (cap 300°, ligne 3 de MoorDyn).
 **Comment cela a été établi** (vous pouvez le refaire : le bloc ci-dessous le vérifie sur deux calculs de 5 s) : un flotteur décalé de 10 m en **cavalement** tend la ligne du cap 180° ; décalé de 10 m en **embardée**, il tend la ligne du cap 300° ; dans les deux calculs, la ligne la plus tendue est la même avec MAP++ et avec MoorDyn, et les tensions initiales concordent à moins d'un demi-pour-cent.
 
@@ -279,4 +280,4 @@ La démarche générale, du `.outb` aux statistiques, aux figures et au DEL, est
 
 Index de la théorie : [`fiches/README.md`](../../fiches/README.md).
 
-[F7 — Caténaire statique](../../fiches/F7_Catenaire-statique.md) (caténaire inextensible, longueur posée, raideur d'une ligne et du système, domaine du quasi-statique). F8 (Ancrage dynamique) : *fiche à venir (master)*. Pour le rainflow, Miner et le DEL appliqués à la tension de chaumard : [F9 — Fatigue de structure](../../fiches/F9_Fatigue-de-structure.md).
+[F7 — Caténaire statique](../../fiches/F7_Catenaire-statique.md) (caténaire inextensible, longueur posée, raideur d'une ligne et du système, domaine du quasi-statique). [F8 — Ancrage dynamique](../../fiches/F8_Ancrage-dynamique.md) (MoorDyn, coefficients et amortissement du modèle, quasi-statique contre dynamique, `FAIRTEN` et `ANCHTEN`, règle de l'état limite ultime). Pour le rainflow, Miner et le DEL appliqués à la tension de chaumard : [F9 — Fatigue de structure](../../fiches/F9_Fatigue-de-structure.md).

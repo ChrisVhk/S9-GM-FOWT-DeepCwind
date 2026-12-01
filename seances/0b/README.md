@@ -365,7 +365,7 @@ Le carnet de la section 3.6 ne répond à aucune question de ce rendu.
 
 Index de la théorie : [`fiches/README.md`](../../fiches/README.md).
 
-Fiche F2 : [`../../fiches/F2_Houle-lineaire.md`](../../fiches/F2_Houle-lineaire.md). Fiche F3 : [`../../fiches/F3_Hydrostatique.md`](../../fiches/F3_Hydrostatique.md). Fiche F4 : *fiche à venir (master)*. Fiche F1 : [`../../fiches/F1_Aero-regulation.md`](../../fiches/F1_Aero-regulation.md).
+Fiche F2 : [`../../fiches/F2_Houle-lineaire.md`](../../fiches/F2_Houle-lineaire.md). Fiche F3 : [`../../fiches/F3_Hydrostatique.md`](../../fiches/F3_Hydrostatique.md). Fiche F4 : [`../../fiches/F4_Morison.md`](../../fiches/F4_Morison.md). Fiche F1 : [`../../fiches/F1_Aero-regulation.md`](../../fiches/F1_Aero-regulation.md).
 Les blocs ci-dessous reprennent, pour les trois premiers, ceux des cas 03 à 05 du tutoriel LHEEA, que ce parcours ne
 lance plus (ils restent consultables dans [`../../annexes/lheea/`](../../annexes/lheea/README.md)).
 
