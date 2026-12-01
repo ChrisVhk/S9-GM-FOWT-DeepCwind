@@ -20,7 +20,7 @@ Or une ligne se dimensionne sur son **extrême** de tension. Cette fiche dit ce 
 | Dynamique, éléments finis | la ligne comme une barre continue | 2 = FEAMooring |
 
 La norme DNV-OS-J103 (2013) range ces approches en niveaux (dynamique, quasi-statique, table de correspondance) ; l'industrie offshore parle de calcul **couplé** (mouvement des lignes intégré) ou **découplé** (rappel quasi-statique) (Masciola *et al.*, 2013). Une matrice de raideur linéarisée ne vaut qu'en petits déplacements, et une loi effort-déplacement du système entier ne donne pas les tensions **ligne par ligne** (rapport OC3, 2010). Le cas flottant du projet prend `CompMooring = 3` (MoorDyn) ; MAP++ sert à l'étape 5 de la phase 4.
-Le modèle emploie **MoorDyn-F**, la version Fortran intégrée à OpenFAST v5.0.0 (son journal annonce « MoorDyn v2.3.8 ») ; la documentation de MoorDyn décrit aussi une version C++, MoorDyn-C, aux options différentes. Lisez la documentation de la bonne variante.
+Le modèle emploie **MoorDyn-F**, la version Fortran intégrée à OpenFAST v5.0.0 (son journal annonce « Running MoorDyn (v2.3.8, 2025-02-27) ») ; la documentation de MoorDyn décrit aussi une version C++, MoorDyn-C, aux options différentes. Lisez la documentation de la bonne variante.
 
 ### Le modèle à masses concentrées de MoorDyn
 
@@ -37,7 +37,7 @@ T+C=EA\,\varepsilon+BA\,\dot\varepsilon
 ```
 
 `q̂_i` tangente unitaire au nœud. La version F n'a **pas de raideur de flexion**. Les équations complètes sont dans Hall et Goupee (2015), non disponible ici.
-Sur les essais du DeepCwind, MoorDyn et FEAMooring donnent pratiquement les mêmes tensions au chaumard, proches de celles d'OrcaFlex (Wendt *et al.*, 2016) : les deux discrétisations sont interchangeables pour ce cas.
+Sur les essais du DeepCwind, MoorDyn et FEAMooring donnent pratiquement les mêmes tensions au chaumard, proches de celles d'OrcaFlex (Wendt *et al.*, 2016). On peut donc tenir les deux discrétisations pour interchangeables dans ce cas.
 
 ### Traînée et masse ajoutée des lignes
 
@@ -54,7 +54,7 @@ Un coefficient de chaîne n'a de sens qu'avec son diamètre de référence.
 ### Le fond
 
 Dans MoorDyn, le contact au fond est une **pression** verticale (raideur `kBot`, amortissement `cBot`) appliquée à chaque segment en contact. Le frottement existe en option (`MU_KT`, `MU_KA` en version F), **nul par défaut** ; le fichier du modèle n'en a pas. Le fichier MAP++ du même modèle a un frottement statique `CB = 1,0`, comme OC4 (fiche [F7](F7_Catenaire-statique.md)).
-**Conséquence pour l'étape 5** : comparez MoorDyn et MAP++ sur les tensions **au chaumard** (`FAIRTEN`), où le frottement change très peu l'effort (moins de 0,3 % en statique, calcul du master). La tension à l'ancre de MoorDyn (`ANCHTEN`) et celle de MAP++ **ne sont pas comparables** : l'une est sans frottement, l'autre avec.
+**Conséquence pour l'étape 5** : comparez MoorDyn et MAP++ sur les tensions **au chaumard** (`FAIRTEN`), où le frottement change très peu l'effort (de l'ordre de 0,2 % en statique, calcul du master). La tension à l'ancre de MoorDyn (`ANCHTEN`) et celle de MAP++ **ne sont pas comparables** : l'une est sans frottement, l'autre avec.
 
 ### Amortissement des segments : `BA/-zeta`
 
@@ -74,7 +74,7 @@ Les lignes amortissent la dérive lente par leur frottement sur le fond, leur di
 
 ### Quasi-statique contre dynamique sur le DeepCwind
 
-- **Essais en bassin** (Coulling *et al.*, 2013) : en houle irrégulière seule et sévère, FAST avec son ancrage quasi-statique **sous-estime fortement** le maximum de tension de la ligne amont. L'article l'attribue à **deux causes** : en partie un cavalement de la plateforme trop faible dans FAST, le reste « probablement » à la dynamique des lignes, qu'un module dynamique « pourrait corriger en grande partie ».
+- **Essais en bassin** (Coulling *et al.*, 2013) : en houle irrégulière seule, FAST avec son ancrage quasi-statique **sous-estime fortement** le maximum de tension de la ligne amont. L'article l'attribue à **deux causes** : en partie un cavalement de la plateforme trop faible dans FAST, le reste « probablement » à la dynamique des lignes. Il ajoute, pour la tension dans la bande de houle, qu'un module dynamique pourrait corriger une grande partie de l'écart.
 - **Couplé contre découplé** (Masciola *et al.*, 2013) : la dynamique des lignes compte peu pour le cavalement et le pilonnement, **beaucoup pour la tension en mer forte**, où l'inertie, la masse ajoutée et la traînée des lignes l'emportent ; le quasi-statique peut sous-estimer la réponse dynamique en conditions extrêmes comme en houle régulière. Résultats propres à la géométrie et à l'état de mer.
 - **Modules d'OpenFAST contre l'essai** (Wendt *et al.*, 2016) : en statique, tous les modules donnent la même courbe effort-déport, d'accord avec l'essai. En dynamique, MoorDyn, FEAMooring et OrcaFlex s'accordent entre eux ; MAP++ donne la **moyenne juste**, mais ni la phase ni l'amplitude de la partie dynamique de la tension. En houle irrégulière sévère, les plus grandes amplitudes mesurées ne sont reproduites par aucun module.
 
@@ -87,7 +87,7 @@ Les lignes amortissent la dérive lente par leur frottement sur le fond, leur di
 f_n=n\,\frac{c_z}{2L},\qquad c_z=\sqrt{\frac{EA}{\mu}}
 ```
 
-  une ligne en partie posée a une longueur vibrante plus courte, d'où un pic un peu plus haut ;
+  le pic mesuré s'écarte de ce calcul parce qu'une partie de la ligne repose au fond, ce que la formule ignore (Masciola *et al.*, 2013) ;
 - les modes **transversaux** (règle de corde de Molin, fiche F7) peuvent tomber dans la gamme de la houle.
 
 À l'étape 4, vous comparez `FAIRTEN` de MoorDyn à votre caténaire quasi-statique aux positions de chaumard du calcul ; à l'étape 5, MoorDyn à MAP++. Les résultats sont les vôtres : ni le master ni cette fiche ne les ont calculés.
@@ -127,13 +127,12 @@ Aucun nombre du projet ici ; refaites chaque calcul avec les données du fichier
 - **Mode de segment** : calculez `ω_n` avec `N`, `L`, `EA` et `μ` du fichier, puis comparez sa période `2π/ω_n` au pas `dtM` du fichier : le pas doit être nettement plus petit.
 - **Modes axiaux** : calculez `c_z` puis `f_1` ; placez-le face aux fréquences de la houle et à la bande où vous voyez un pic dans le spectre de `FAIRTEN`.
 - **Traînée par mètre** : `½ ρ C_d D`, avec la convention de MoorDyn (surface `D·l`) ; comparez le fichier et OC4 à diamètre égal.
-- **Quasi-statique contre dynamique** : comparez d'abord les **moyennes** (elles doivent être proches : la moyenne est une affaire de position moyenne), puis les **maximums**. Un écart de moyenne signale d'abord une erreur d'indexation des lignes ou de repère.
+- **Quasi-statique contre dynamique** : comparez d'abord les **moyennes**, qui doivent être proches (Wendt *et al.*, 2016 : MAP++ donne la moyenne juste), puis les **maximums**. En cas d'écart de moyenne, vérifiez d'abord la numérotation des lignes et le repère (voir « `FAIRTEN`, `ANCHTEN` »).
 - **Unités** : `BA` en N·s ; `kBot` en Pa/m ; tensions de sortie en N.
 
 ## Ce que le modèle ne permet pas de conclure
 
-- Un extrême de dimensionnement à partir d'**une seule réalisation** de vent et de houle.
-- La **flexion** et la torsion des lignes (absentes de MoorDyn-F), le **frottement** au fond dans le modèle du projet.
+- La **flexion** des lignes (absente de MoorDyn-F), le **frottement** au fond dans le modèle du projet.
 - L'effet de la houle et du courant **sur les lignes elles-mêmes** (eau calme dans le fichier).
 - L'**équivalence** de `BA/-zeta = −1` avec l'amortissement structurel d'OC4 ; l'origine des coefficients `Cd`, `Ca` du fichier.
 - Les **tensions brusques** : aucun critère ni modèle dans les sources disponibles.
@@ -144,4 +143,4 @@ Aucun nombre du projet ici ; refaites chaque calcul avec les données du fichier
 
 Le master du sous-module « Ancrage dynamique » (chemin en tête de cette fiche) donne la discrétisation par éléments finis, les coefficients comparés source par source, l'amortissement de dérive lente de Molin et les mesures publiées.
 Sources principales : documentation de MoorDyn (pages `structure`, `inputs`, `troubleshooting`, `initialization`, `waterkinematics`) ; M. Hall, *MoorDyn V2*, NREL/CP-5000-76555, 2020 ; F. Wendt, A. Robertson, J. Jonkman, M. Andersen, NREL/CP-5000-65822, ISOPE 2016 ; M. Masciola, A. Robertson, J. Jonkman, A. Coulling, A. Goupee, ISOPE 2013 ; A. J. Coulling *et al.*, *J. Renewable Sustainable Energy* 5, 023116, 2013 ; J. Jonkman, W. Musial, rapport OC3, NREL/TP-5000-48191, 2010 ; *FEAM Theory Manual* (NREL) ; B. Molin, *Offshore Structure Hydrodynamics*, § 7.7.4 ; A. Robertson *et al.*, définition OC4, NREL/TP-5000-60601, 2014, § 5 ; DNV-OS-J103, juin 2013, Sec. 8.
-Fiches voisines : [F4](F4_Morison.md) (Morison), [F7](F7_Catenaire-statique.md) (caténaire statique), [F9](F9_Fatigue-de-structure.md) (rainflow et DEL de `FAIRTEN`). Le [Formulaire](FORMULAIRE.md) rassemble les relations de base.
+Fiches voisines : [F4](F4_Morison.md) (Morison), [F7](F7_Catenaire-statique.md) (caténaire statique), [F9](F9_Fatigue-de-structure.md) (fatigue de structure). Le [Formulaire](FORMULAIRE.md) rassemble les relations de base.

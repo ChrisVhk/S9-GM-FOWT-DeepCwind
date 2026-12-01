@@ -47,7 +47,7 @@ s=\frac{H}{w}\sinh\!\left(\frac{w\,x}{H}\right),\qquad z+h=\frac{H}{w}\left[\cos
 V=w\,L_s
 ```
 
-**L'effort vertical au chaumard est le poids immergé de la partie suspendue**, exactement. La tension effective au point d'attache vaut (Faltinsen (8.12), point d'attache au plan d'eau ; même démarche pour un chaumard immergé) :
+**L'effort vertical au chaumard est le poids immergé de la partie suspendue**, exactement. La tension effective au point d'attache vaut (Faltinsen (8.12), point d'attache au plan d'eau ; pour un chaumard immergé, même relation sur la tension effective, calcul du master) :
 
 ```math
 T'=H+w\,h
@@ -63,7 +63,7 @@ Avec `a = H/w`, les deux relations donnent `L_s² = h² + 2 h a` (Faltinsen (8.1
 X=L-L_s+x,\qquad X=L-h\left(1+2\frac{a}{h}\right)^{1/2}+a\cosh^{-1}\!\left(1+\frac{h}{a}\right),\qquad a=\frac{H}{w}
 ```
 
-La longueur posée vaut `L_B = L − L_s`. Quand `X` augmente, `L_B` diminue ; quand elle atteint zéro, la ligne est **entièrement suspendue** : l'ancre reçoit alors un effort vertical, et les tensions croissent très vite (la définition OC4 les dit croître « de façon spectaculaire » quand la ligne se tend).
+La longueur posée vaut `L_B = L − L_s`. Quand `X` augmente, `L_B` diminue ; quand elle atteint zéro, la ligne est **entièrement suspendue** ; au-delà, l'ancre reçoit un effort vertical, et les tensions croissent très vite (la définition OC4 les dit croître « de façon spectaculaire » quand la ligne se tend).
 La courbe `H(X)` est la **loi de rappel** de la ligne : croissante, de plus en plus raide. Connaissant l'effort moyen d'environnement, on y lit la position moyenne.
 Si une seule ligne doit tenir l'effort sans que l'ancre reçoive d'effort vertical, la longueur minimale vient de `T_max = H + w h` (Faltinsen (8.18) et (8.19)), `T_max` étant pris égal à la **charge de rupture** de la ligne :
 
@@ -118,9 +118,9 @@ La raideur linéarisée ne vaut que pour de **petits** déplacements ; en grand,
 « Quasi-statique » : à chaque instant, on suppose chaque ligne en équilibre statique pour la position de son chaumard, et on en déduit les tensions ; le code dynamique intègre ensuite le mouvement du flotteur (Jonkman, 2007). Ce que les sources disent de sa validité, sans seuil chiffré :
 
 - **Inertie des lignes** : jugée négligeable devant la masse du système flottant (Jonkman, 2007).
-- **Amortissement des lignes** : l'ignorer est conservatif (Jonkman, 2007) ; la traînée des lignes amortit la dérive lente (Faltinsen ; Molin).
+- **Amortissement des lignes** : l'ignorer est conservatif (Jonkman, 2007) ; la traînée des lignes amortit la dérive lente (Faltinsen), et leur réponse à la houle augmente cet amortissement (Molin).
 - **Pics de tension** : les lignes peuvent répondre **dynamiquement** au mouvement de houle des chaumards, et les pics de tension en sont modifiés (Molin).
-- **Fréquences propres des lignes** : la dynamique compte si elles tombent dans la gamme de la houle ; règle approchée de Molin, celle d'une corde tendue (`T` tension moyenne, `m` masse plus masse ajoutée par mètre, `l` longueur) :
+- **Fréquences propres des lignes** : la dynamique compte si elles tombent dans la gamme de la houle ; règle approchée de Molin (forme d'une corde tendue, donc un simple indice pour une caténaire en partie posée ; `T` tension moyenne, `m` masse plus masse ajoutée par mètre, `l` longueur) :
 
 ```math
 \omega_n=\frac{n\pi}{l}\sqrt{\frac{T}{m}}
@@ -149,9 +149,9 @@ Les exemples ci-dessous sont **publiés** par Faltinsen pour d'autres systèmes 
 - La **réponse dynamique** des lignes (inertie, masse ajoutée, traînée, amortissement, ondes de tension) : un ancrage sollicité vite se comporte autrement que la courbe statique (fiche F8).
 - La **tension à l'ancre** d'un modèle sans frottement, quand le fond frotte.
 - Les effets du **pilonnement** et des **rotations** du flotteur : le squelette les néglige, alors que l'effort vertical des lignes varie avec tout déplacement.
-- La raideur à quelques pour cent près avec le modèle **inextensible**.
-- La **charge de rupture** de la ligne : aucune source du dépôt ne la donne ; elle se justifie avec la norme (phase 4, étape 3).
-- Le cas d'une **ligne rompue** : il demande un autre calcul (système à deux lignes).
+- La raideur avec le modèle **inextensible** : l'écart à l'élastique dépasse largement quelques pour cent (calcul du master).
+- La **charge de rupture** de la ligne : aucune source disponible ne la donne.
+- Le cas d'une **ligne rompue** : Faltinsen le compte parmi les cas de dimensionnement ; cette fiche ne le traite pas.
 
 ## Pour aller plus loin
 
