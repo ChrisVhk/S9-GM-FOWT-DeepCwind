@@ -87,7 +87,7 @@ Les lignes amortissent la dérive lente par leur frottement sur le fond, leur di
 f_n=n\,\frac{c_z}{2L},\qquad c_z=\sqrt{\frac{EA}{\mu}}
 ```
 
-  le pic mesuré s'écarte de ce calcul parce qu'une partie de la ligne repose au fond, ce que la formule ignore (Masciola *et al.*, 2013) ;
+  le pic des modèles couplés s'écarte de cette estimation parce qu'une partie de la ligne repose au fond, ce que la formule ignore (Masciola *et al.*, 2013) ;
 - les modes **transversaux** (règle de corde de Molin, fiche F7) peuvent tomber dans la gamme de la houle.
 
 À l'étape 4, vous comparez `FAIRTEN` de MoorDyn à votre caténaire quasi-statique aux positions de chaumard du calcul ; à l'étape 5, MoorDyn à MAP++. Les résultats sont les vôtres : ni le master ni cette fiche ne les ont calculés.

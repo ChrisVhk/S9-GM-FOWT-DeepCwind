@@ -82,12 +82,12 @@ flotteur n'a pas changé entre OC4 et OC5, seule la turbine diffère, cf la mêm
 | Masse linéique | 113,35 kg/m |
 | Raideur axiale EA | 7,536×10⁸ N |
 
-Le diamètre équivalent d'OC5 (0,137-0,140 m) n'est pas une grandeur de même nature que celui d'OC4 : ne concluez pas à une
-erreur de lecture.
+Le diamètre équivalent d'OC5 (0,137-0,140 m) n'est pas une grandeur de même nature que celui d'OC4 (lecture du master) : ne concluez pas à une
+erreur de lecture. MoorDyn emploie la valeur de son fichier (0,0766 m) comme diamètre équivalent en volume, quelle que soit son origine.
 
 **Longueur : 835,35 m contre 835,5 m.** Les fichiers MoorDyn et MAP du modèle emploient 835,35 m ; OC4 et OC5 écrivent
 835,5 m. Aucune source disponible ne donne 835,35 m : son origine est non documentée. L'écart change l'effort horizontal
-des lignes au repos d'environ 1 %.
+des lignes au repos d'environ 1 % (calcul du master : caténaire élastique sans frottement, données OC4).
 
 **Orientation de la première ligne : nommez toujours le repère.** OC4 place une ligne « selon l'axe −X » ; OC5 écrit
 « selon l'axe +X », vraisemblablement dans le repère du bassin, tourné de 180° par rapport à celui des simulations

@@ -120,7 +120,7 @@ La raideur linéarisée ne vaut que pour de **petits** déplacements ; en grand,
 - **Inertie des lignes** : jugée négligeable devant la masse du système flottant (Jonkman, 2007).
 - **Amortissement des lignes** : l'ignorer est conservatif (Jonkman, 2007) ; la traînée des lignes amortit la dérive lente (Faltinsen), et leur réponse à la houle augmente cet amortissement (Molin).
 - **Pics de tension** : les lignes peuvent répondre **dynamiquement** au mouvement de houle des chaumards, et les pics de tension en sont modifiés (Molin).
-- **Fréquences propres des lignes** : la dynamique compte si elles tombent dans la gamme de la houle ; règle approchée de Molin (forme d'une corde tendue, donc un simple indice pour une caténaire en partie posée ; `T` tension moyenne, `m` masse plus masse ajoutée par mètre, `l` longueur) :
+- **Fréquences propres des lignes** : la dynamique compte si elles tombent dans la gamme de la houle ; règle approchée de Molin (`T` tension moyenne, `m` masse plus masse ajoutée par mètre, `l` longueur) ; lecture du master : c'est la forme d'une corde tendue, donc un simple indice pour une caténaire en partie posée :
 
 ```math
 \omega_n=\frac{n\pi}{l}\sqrt{\frac{T}{m}}

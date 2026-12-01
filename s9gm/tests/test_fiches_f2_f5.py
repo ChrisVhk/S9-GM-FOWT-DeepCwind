@@ -258,7 +258,7 @@ def test_f6_cite_les_frequences_de_tangage_publiees_avec_leur_source_et_leur_con
     assert "OC4" in t.split("0,037 Hz", 1)[0][-400:] + bloc and "OC5" in bloc
     assert re.search(r"définition de calcul", bloc) and re.search(r"lâcher", bloc) and re.search(r"bassin", bloc)
     assert "(../data/periodes_lacher_reference.md)" in t
-    assert re.search(r"pas (celles|la fréquence|les fréquences) du modèle", t), "valeurs publiées distinguées de celles du modèle lancé"
+    assert "Aucune de ces valeurs n'est une mesure faite sur le modèle du projet" in t, "valeurs publiées distinguées de celles du modèle lancé"
     assert "0,0318" not in t
 
 
