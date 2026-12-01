@@ -37,7 +37,7 @@ Les états de mer, leurs occurrences et la durée de simulation viennent de **vo
    comparant épaisseurs et masse. Voir le [guide du classeur de l'atelier](../../annexes/atelier_tour/README.md#a-theorie)
    pour la théorie derrière chaque étape. C'est la **méthode** (pas la géométrie ni les résultats)
    que vous reprendrez ci-dessous, sur la tour du projet, puis en Phase 5 avec vos propres charges.
-   Cette phase ne modifie rien de l'atelier : elle y renvoie.
+   Cette étape commence en séance par un **TD sur table** (énoncé distribué sur Vega). Cette phase ne modifie rien de l'atelier : elle y renvoie.
 
 ### Étape 1 — Votre copie du squelette `s9gm.fatigue`, et les tests qui doivent passer (points 1 et 5)
 
