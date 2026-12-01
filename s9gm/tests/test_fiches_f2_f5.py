@@ -10,15 +10,19 @@ from .conftest import RACINE
 
 FICHES = {"F2": RACINE / "fiches" / "F2_Houle-lineaire.md", "F3": RACINE / "fiches" / "F3_Hydrostatique.md", "F5": RACINE / "fiches" / "F5_Hydrodynamique-potentielle.md",
           "F9": RACINE / "fiches" / "F9_Fatigue-de-structure.md", "F10": RACINE / "fiches" / "F10_Structures-tubulaires.md",
-          "F4": RACINE / "fiches" / "F4_Morison.md", "F6": RACINE / "fiches" / "F6_Aerodynamique-amortissement-negatif.md"}
+          "F4": RACINE / "fiches" / "F4_Morison.md", "F6": RACINE / "fiches" / "F6_Aerodynamique-amortissement-negatif.md",
+          "F7": RACINE / "fiches" / "F7_Catenaire-statique.md", "F8": RACINE / "fiches" / "F8_Ancrage-dynamique.md"}
 PHASE = {"F2": RACINE / "seances" / "phase1" / "README.md", "F3": RACINE / "seances" / "0b" / "README.md", "F5": RACINE / "seances" / "phase2" / "README.md",
          "F9": RACINE / "seances" / "phase3" / "README.md", "F10": RACINE / "seances" / "phase5" / "README.md",
-         "F4": RACINE / "seances" / "phase2" / "README.md", "F6": RACINE / "seances" / "phase2" / "README.md"}
+         "F4": RACINE / "seances" / "phase2" / "README.md", "F6": RACINE / "seances" / "phase2" / "README.md",
+         "F7": RACINE / "seances" / "phase4" / "README.md", "F8": RACINE / "seances" / "phase4" / "README.md"}
 MASTER = "Cours/OFFSHORE_Structures-Fondations/01_Houle-et-hydrodynamique-des-flotteurs.md"
 MASTER2 = "Cours/OFFSHORE_Structures-Fondations/02_Fatigue-et-structures-tubulaires.md"
 MASTER3 = "Cours/OFFSHORE_Structures-Fondations/03_Morison-et-efforts-sur-elements-elances.md"
 MASTER4 = "Cours/OFFSHORE_Structures-Fondations/04_Aero-amortissement-des-flotteurs.md"
-MASTER_DE = {"F2": MASTER, "F3": MASTER, "F5": MASTER, "F9": MASTER2, "F10": MASTER2, "F4": MASTER3, "F6": MASTER4}
+MASTER5 = "Cours/OFFSHORE_Structures-Fondations/05_Catenaire-statique-et-raideur-d-ancrage.md"
+MASTER6 = "Cours/OFFSHORE_Structures-Fondations/06_Ancrage-dynamique.md"
+MASTER_DE = {"F2": MASTER, "F3": MASTER, "F5": MASTER, "F9": MASTER2, "F10": MASTER2, "F4": MASTER3, "F6": MASTER4, "F7": MASTER5, "F8": MASTER6}
 # motifs scindés en deux littéraux : le test ne doit pas se déclarer lui-même fautif (R-9)
 INTERDIT = re.compile(r"(?<![0-9A-Za-z.])E-\d{2,3}\b|_Cou" "lisses|\bcou" "lisses/|ENSM-Ensei" "gnement|_Rese" "rve/|dépôt d.ensei" "gnement|à comp" "léter", re.I)
 
@@ -63,10 +67,11 @@ def test_la_theorie_a_lire_pointe_vers_la_fiche(nom):
     assert (PHASE[nom].parent / "../../fiches" / cible).resolve().is_file()
 
 
-def test_les_autres_fiches_restent_annoncees():
-    """F6 publiée le 30/11 : seules F7 et F8 restent « à venir » (phase 4)."""
-    section = (RACINE / "seances" / "phase4" / "README.md").read_text(encoding="utf-8").split("## 6. Théorie à lire", 1)[1]
-    assert "F7" in section and "F8" in section and "fiche à venir" in section, "F7 et F8 restent « à venir »"
+def test_plus_aucune_fiche_n_est_annoncee_a_venir():
+    """F7 et F8 publiées le 01/12 : plus aucune fiche « à venir » dans les séances ni dans l'index."""
+    for f in [RACINE / "fiches" / "README.md"] + sorted((RACINE / "seances").glob("*/README.md")):
+        assert "fiche à venir" not in f.read_text(encoding="utf-8"), f.relative_to(RACINE)
+    assert "à venir |" not in (RACINE / "fiches" / "README.md").read_text(encoding="utf-8")
 
 
 def test_enonce_et_formulaire_connaissent_les_fiches():
@@ -75,7 +80,8 @@ def test_enonce_et_formulaire_connaissent_les_fiches():
         assert f"fiches/{f.name}" in enonce, nom
     assert "Une seule existe à ce jour" not in enonce
     form = (RACINE / "fiches" / "FORMULAIRE.md").read_text(encoding="utf-8")
-    assert "fiche F2" in form and "fiche F3" in form and "fiche F5" in form and "fiche F9" in form and "fiche F10" in form and "fiche F4" in form and "fiche F6" in form
+    for nom in ("F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"):
+        assert f"fiche {nom}" in form, nom
 
 
 def test_la_seance_0b_etape_3_3_renvoie_a_f3_et_l_index_la_donne_publiee():
@@ -208,7 +214,7 @@ def test_f6_est_publiee_et_liee_depuis_la_phase_2_l_index_et_l_enonce():
     enonce = (RACINE / "ENONCE.md").read_text(encoding="utf-8")
     ligne_e = next(l for l in enonce.split("\n") if l.startswith("|") and "F6" in l)
     assert f"fiches/{cible}" in ligne_e and "Phase 2" in ligne_e, ligne_e
-    assert "Huit existent" in enonce and "Sept existent" not in enonce
+    assert "Dix existent" in enonce and "Huit existent" not in enonce and "Sept existent" not in enonce
 
 
 def test_f6_selectionne_le_master_04_sans_valeur_reponse_ni_registre():
@@ -254,3 +260,88 @@ def test_f6_cite_les_frequences_de_tangage_publiees_avec_leur_source_et_leur_con
     assert "(../data/periodes_lacher_reference.md)" in t
     assert re.search(r"pas (celles|la fréquence|les fréquences) du modèle", t), "valeurs publiées distinguées de celles du modèle lancé"
     assert "0,0318" not in t
+
+
+
+# ---------------------------------------------------------------- F7 et F8 (01/12), et suites d'ARB-OSF-075 à 079 -------------
+def _plat(nom):
+    return re.sub(r"\s+", " ", FICHES[nom].read_text(encoding="utf-8"))
+
+
+def test_f7_et_f8_sont_publiees_et_liees_depuis_la_phase_4_l_index_et_l_enonce():
+    p4 = PHASE["F7"].read_text(encoding="utf-8")
+    avant = next(l for l in p4.split("\n") if l.startswith("**À lire avant la séance"))
+    assert "(../../fiches/F7_Catenaire-statique.md)" in avant and "dès qu'elle est publiée" not in avant, avant
+    for etape in ("### Étape 3", "### Étape 4", "### Étape 5"):
+        bloc = p4.split(etape, 1)[1].split("\n### ", 1)[0]
+        assert "F8_Ancrage-dynamique.md" in bloc, etape
+    index = (RACINE / "fiches" / "README.md").read_text(encoding="utf-8")
+    for nom in ("F7", "F8"):
+        ligne = next(l for l in index.split("\n") if l.startswith(f"| {nom} "))
+        assert "publiée" in ligne and FICHES[nom].name in ligne, ligne
+        enonce = (RACINE / "ENONCE.md").read_text(encoding="utf-8")
+        ligne_e = next(l for l in enonce.split("\n") if l.startswith(f"| [{nom}") or l.startswith(f"| {nom}"))
+        assert f"fiches/{FICHES[nom].name}" in ligne_e and "Phase 4" in ligne_e, ligne_e
+
+
+R8_F7 = r"\b(7,08|7,084|1,91|1,914|1 ?839 ?000|1 ?893|70,8|70,84|70,71|69,1|46,1|46,09|46,0|52,9|48,7|81,1|907,5|907|962,5|900,6|631,1|1105|1105,4|61,0|63,1|87,0|113 kN/m|467|809,7|809,9|108,63|1065,3|1,14 kN/m|651|651,3|242,9|28 ?%|0,26 kN|0,65 kN|13 à 18 s|3100|3101)\b"
+
+
+def test_f7_selectionne_le_master_05_sans_valeur_reponse_ni_registre():
+    """Sélection du master 05 : inextensible en équations, renvoi au bloc Théorie pour l'élastique ; terme transversal (ARB-OSF-080, 2,4 %
+    du total, « calcul du master ») ; raideur qui baisse d'abord dans un sens (ARB-OSF-075) ; R-8 : ni valeurs de contrôle OC4 (5-14),
+    (5-15), ni raideur, tension, période ou effort calculés sur le DeepCwind ; R-9 ; aucune figure de source."""
+    brut = FICHES["F7"].read_text(encoding="utf-8")
+    t = _plat("F7")
+    assert "sections" in t.split("-->", 2)[1]
+    assert "\\sinh" in brut and "\\cosh" in brut and "V=w\\,L_s" in brut and "T'=H+w\\,h" in brut and "L_{min}" in brut
+    assert "(../s9gm/ancrage.py)" in t and "bloc « Théorie »" in t
+    assert "2,4 %" in t and "calcul du master" in t.split("2,4 %", 1)[0][-600:].lower()
+    assert "baisse d'abord" in t and "tension effective" in t and "point de toucher" in t and "longueur posée" in t
+    assert "(2-37b)" in t, "défaut de J07 dit aux élèves"
+    assert not re.search(R8_F7, t), re.findall(R8_F7, t)
+    assert not re.search(r"ARB-|INV-|\bE-\d", t), "aucun numéro de registre"
+    assert "![" not in brut and "[[FIG" not in brut, "aucune figure de source"
+    assert "(../data/geometrie_deepcwind.md)" in t
+
+
+R8_F8 = r"\b(26,7|1541|5774|123,5|19,7|0,051|1,22|0,0162|7,9|1,54|3,08|4,62|1,67|2578|41,77|1,3|1,5|1,75|2,2|1,10|1,25|0,95|693|742|1391|1751|1531|1554|1872|2053)\b"
+
+
+def test_f8_selectionne_le_master_06_selon_arb_081_a_085_sans_valeur_reponse():
+    """ARB-OSF-081 (coefficients du fichier, OC4 différents, origine non documentée), 082 (BA/-zeta numérique, distinct des 2 % d'OC4),
+    083 (tensions brusques, lacune), 084 (FAIRTEN comparés, ANCHTEN non comparables), 085 (sens et deux causes, sans le 26,7 %) ;
+    règle ELU sans valeurs, norme nommée (édition, section) ; sans la fatigue des lignes."""
+    brut = FICHES["F8"].read_text(encoding="utf-8")
+    t = _plat("F8")
+    assert "sections" in t.split("-->", 2)[1] and "10.2" not in t.split("-->", 2)[1]
+    assert "2,0" in t and "0,8" in t and "1,1" in t and "OC4" in t and "non documentée" in t
+    assert "BA/-zeta" in t and "numérique" in t and "2 %" in t
+    assert "FAIRTEN" in t and "ANCHTEN" in t and "ne sont pas comparables" in t
+    assert "sous-estime" in t and "cavalement" in t and "deux causes" in t
+    assert "snap load" in t and "Lacune" in t
+    assert "DNV-OS-J103" in t and "2013" in t and "Section 8" in t and "T_{c,mean}" in brut and ("S_{mbs}" in brut or "S_mbs" in t)
+    assert not re.search(R8_F8, t), re.findall(R8_F8, t)
+    assert not re.search(r"\bMiner\b|S-N|S–N", t) and "n'y est pas traitée" in t, "sans la fatigue des lignes"
+    assert not re.search(r"ARB-|INV-|\bE-\d", t), "aucun numéro de registre"
+    assert "![" not in brut and "[[FIG" not in brut, "aucune figure de source"
+    assert "(F4_Morison.md)" in t and "(F7_Catenaire-statique.md)" in t
+
+
+def test_suites_d_arb_075_a_079_dans_s9():
+    """ARB-OSF-075 à 079 (01/12, option 1) : bloc Théorie d'ancrage.py (n° 10 : la raideur peut baisser d'abord ; n° 7 : frottement de
+    fond aussi statique, squelette sans frottement), formulaire (tension effective, inextensible), geometrie_deepcwind.md (835,35 m
+    contre 835,5 m ; données OC4 du modèle et OC5 des essais ; repère de la première ligne)."""
+    import ast
+    src = (RACINE / "s9gm" / "ancrage.py").read_text(encoding="utf-8")
+    doc = re.sub(r"\s+", " ", ast.get_docstring(ast.parse(src)))
+    assert "la raideur de la courbe croît avec le décalage" not in doc
+    assert "baisser d'abord" in doc
+    assert "aussi un effet statique" in doc and "sans frottement de fond" in doc
+    form = (RACINE / "fiches" / "FORMULAIRE.md").read_text(encoding="utf-8")
+    ligne = next(l for l in form.split("\n") if "T = H + w·h" in l)
+    assert "tension effective" in ligne and "inextensible" in ligne and "fiche F7" in ligne, ligne
+    geo = re.sub(r"\s+", " ", (RACINE / "data" / "geometrie_deepcwind.md").read_text(encoding="utf-8"))
+    assert "835,35 m" in geo and "835,5 m" in geo and "1 %" in geo and "non documentée" in geo
+    assert "0,0766 m" in geo and "113,35 kg/m" in geo and "7,536" in geo and "essais" in geo
+    assert "−X" in geo and "+X" in geo and "repère" in geo
