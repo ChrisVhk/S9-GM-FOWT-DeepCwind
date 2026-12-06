@@ -38,7 +38,7 @@ Le cadre du projet (compétences visées, organisation, évaluation, règles) es
 
 **Vocabulaire.** Une **séance** est un créneau de cours ; une **phase** est une étape du projet, d'une ou de plusieurs séances. Les lignes 0a et 0b sont les deux séances de la phase 0 ; les dates des créneaux sont au planning de la promotion.
 
-Les phases 3 et 5 se poursuivent à la maison : les heures entre parenthèses s'ajoutent au volume de séance ; le total de 46 h ne les compte pas. Elles s'appuient sur le [guide du classeur de l'atelier](annexes/atelier_tour/README.md), une ressource qu'on ouvre à l'étape 0 de la phase 3 et au point 1 de la phase 5 (ce n'est pas une séance).
+Les phases 3 et 5 se poursuivent à la maison : les heures entre parenthèses s'ajoutent au volume de séance ; le total de 46 h ne les compte pas. Elles s'appuient sur le [guide du classeur de l'atelier](annexes/atelier_tour/README.md), une ressource qui accompagne le TD sur table de la phase 3 (étape 0) et le point 1 de la phase 5 (ce n'est pas une séance).
 
 ## Carte du dépôt
 

@@ -2,7 +2,7 @@
 # Guide du classeur de dimensionnement de tour (atelier)
 
 **À quoi il sert** : ce guide accompagne le **classeur de l'atelier** (distribué sur Vega) en donnant la théorie derrière chacune de ses étapes.
-**Quand on l'ouvre** : deux fois, en **phase 3** (étape 0, premier passage) et en **phase 5** (point 1, second passage). Ce n'est pas une séance : il n'a ni volume ni rendu propre.
+**Quand on l'ouvre** : deux fois, en **phase 3** (étape 0, premier passage : le TD sur table, puis le classeur à l'étape 5) et en **phase 5** (point 1, second passage). Ce n'est pas une séance : il n'a ni volume ni rendu propre.
 
 Ce guide n'est **pas un second cours** : le support de l'atelier donne les étapes de calcul, pas la théorie qui les
 justifie. C'est ce qui manque ici — question physique par question physique, pas colonne par
@@ -12,7 +12,7 @@ colonne.
 ## 1. Objectif
 
 Cet atelier **répète en avance** une méthode que vous reprendrez deux fois dans le projet
-(consignes de la [phase 3](../../seances/phase3/README.md) et de la [phase 5](../../seances/phase5/README.md)) : en Phase 3 (étape 0, « premier passage », puis point 2 sur la
+(consignes de la [phase 3](../../seances/phase3/README.md) et de la [phase 5](../../seances/phase5/README.md)) : en Phase 3 (étape 0, « premier passage » au TD sur table, puis point 2 sur la
 tour de référence) et en Phase 5 (point 1, « second passage, avec vos données » — géométrie lue
 dans `modeles/oc4_rtest`, DEL et extrêmes de vos propres simulations). La différence, à chaque
 reprise, est l'origine des données — la méthode (tronc de cône creux, DEL, S-N, Von Mises,

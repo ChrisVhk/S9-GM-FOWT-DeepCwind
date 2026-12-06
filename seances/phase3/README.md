@@ -11,7 +11,7 @@ Fatigue : rainflow, S-N, Miner, DEL court et long terme. Volume indicatif : 8 h.
 
 **À la main d'abord** : avant tout rainflow, écrivez l'ordre de grandeur que vous attendez pour le DEL du moment en pied de tour de votre cas le plus chargé (à partir de l'écart-type de votre signal et de `m`) ; vous le confronterez au calcul de l'étape 3.
 
-**Travail personnel estimé** : ≈ 3 h — la fin du premier passage de l'atelier tour (étape 0 : `SCF = 2` et le comparatif avec `SCF = 1`) se termine à la maison ; le début (prise en main, `SCF = 1`) se fait en séance.
+**Travail personnel estimé** : ≈ 2 h — l'étape 0 se fait entièrement en séance (TD sur table, `SCF = 1` puis `SCF = 2`) ; le travail personnel porte sur la note de calcul fatigue du rendu R3.
 
 ## 2. Avant de commencer
 
@@ -19,7 +19,7 @@ Fatigue : rainflow, S-N, Miner, DEL court et long terme. Volume indicatif : 8 h.
 
 Prérequis : l'environnement installé en [séance 0a](../0a/README.md) (`openfast -v` → `OpenFAST-v5.0.0`, contrôleur compilé).
 
-**Ressource :** le [guide du classeur de l'atelier](../../annexes/atelier_tour/README.md#a-theorie) (théorie derrière chaque étape du classeur ; le classeur lui-même est distribué sur Vega) ; on l'ouvre à l'étape 0 de cette phase.
+**Ressource :** le [guide du classeur de l'atelier](../../annexes/atelier_tour/README.md#a-theorie) (théorie derrière chaque étape du classeur ; le classeur lui-même est distribué sur Vega) ; il accompagne le TD sur table de l'étape 0, et le classeur sert à l'étape 5.
 
 **À lire avant la séance : F9 (Fatigue de structure)** : [`fiches/F9_Fatigue-de-structure.md`](../../fiches/F9_Fatigue-de-structure.md).
 
@@ -31,13 +31,14 @@ Les étapes de cette phase suivent ce que l'ENONCE exige (§3 bis, §4, §5) ; l
 par les blocs précédents, dans `results/`. Les valeurs entre `<…>` sont **vos choix** ou ceux de l'enseignant : la consigne ne les donne pas, et chacune se **justifie** dans votre note de calcul.
 Les états de mer, leurs occurrences et la durée de simulation viennent de **votre LCT validée** (phase 1) : `results/lct_phase1_cas.csv` et `results/etats_phase1.csv`.
 
-0. **Atelier tour, premier passage** : prise en main de la chaîne DEL court terme → long terme →
-   courbe S-N → épaisseur, sur le classeur de l'atelier tel quel (sa propre géométrie de tour et
+0. **TD sur table, premier passage** (en séance, énoncé distribué sur Vega) : la chaîne DEL court terme → long terme →
+   courbe S-N → épaisseur, à la main, sur une section de la tour de l'atelier (sa propre géométrie et
    ses propres données d'entrée, pas celles du projet) — d'abord avec `SCF = 1`, puis `SCF = 2`, en
-   comparant épaisseurs et masse. Voir le [guide du classeur de l'atelier](../../annexes/atelier_tour/README.md#a-theorie)
+   comparant épaisseurs et masse. Ce TD **remplace** la prise en main du classeur à la maison ; le classeur
+   sert à l'étape 5. Voir le [guide du classeur de l'atelier](../../annexes/atelier_tour/README.md#a-theorie)
    pour la théorie derrière chaque étape. C'est la **méthode** (pas la géométrie ni les résultats)
    que vous reprendrez ci-dessous, sur la tour du projet, puis en Phase 5 avec vos propres charges.
-   Cette étape commence en séance par un **TD sur table** (énoncé distribué sur Vega). Cette phase ne modifie rien de l'atelier : elle y renvoie.
+   Cette phase ne modifie rien de l'atelier : elle y renvoie.
 
 ### Étape 1 — Votre copie du squelette `s9gm.fatigue`, et les tests qui doivent passer (points 1 et 5)
 
@@ -325,7 +326,7 @@ La démarche générale, du `.outb` aux statistiques, aux figures et au DEL, est
 
 ## 5. Ce qu'on rend
 
-**Rendu R3** : comparatif SCF = 1 / SCF = 2 de l'atelier tour (étape 0) ; note de calcul fatigue (hypothèses et leurs sources : masse volumique, épaisseur, courbe S-N avec tableau et page, exposants, `f_eq`, DFF ; dommages par cas, dommage annuel, durée de vie) ; comparaison DEL maison / outil avec l'écart expliqué ; vérification dans le classeur de l'atelier avec la tolérance nommée ; les trois limites du DEL sur un cas ; votre copie de `fatigue` complétée (`results/mon_s9gm/fatigue.py`) et le résultat de ses tests.
+**Rendu R3** : comparatif SCF = 1 / SCF = 2 sur la section du TD sur table (étape 0) ; note de calcul fatigue (hypothèses et leurs sources : masse volumique, épaisseur, courbe S-N avec tableau et page, exposants, `f_eq`, DFF ; dommages par cas, dommage annuel, durée de vie) ; comparaison DEL maison / outil avec l'écart expliqué ; vérification dans le classeur de l'atelier avec la tolérance nommée ; les trois limites du DEL sur un cas ; votre copie de `fatigue` complétée (`results/mon_s9gm/fatigue.py`) et le résultat de ses tests.
 
 ## 6. Théorie à lire
 

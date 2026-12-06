@@ -103,7 +103,7 @@ Les volumes suivent le référentiel DMO-S9 (cours 32 h, TD 26 h). Les dates son
 | **0** | Tutoriel de prise en main : installation, éolienne fixe (monopieu) puis flottante (DeepCwind), vérifications à la main | Design of Offshore Structures (CM 3 h) + Analysis (TD 3 h) | 6 h — **0a lundi**, 0b séance suivante | — | R0 |
 | **1** | Du site à la Load Case Table : scatter diagram, DLC, binning / lumping | Design of Offshore Structures (CM 3 h) | 3 h | — | R1 |
 | **2** | Simulations de référence, lâchers, étude de sensibilité par groupe | Analysis (CM 4 h + TD 1 h) | 5 h | — | R2 |
-| **3** | Fatigue : rainflow, S-N, Miner, DEL court et long terme | Analysis (CM 4 h + TD 4 h) | 8 h | **≈ 3 h** — la fin du premier passage de l'atelier tour (étape 0 : `SCF = 2` et le comparatif avec `SCF = 1`) se termine à la maison ; le début (prise en main, `SCF = 1`) se fait en séance | R3 |
+| **3** | Fatigue : rainflow, S-N, Miner, DEL court et long terme | Analysis (CM 4 h + TD 4 h) | 8 h | **≈ 2 h** — l'étape 0 se fait entièrement en séance (TD sur table, `SCF = 1` puis `SCF = 2`) ; le travail personnel porte sur la note de calcul fatigue du rendu R3 | R3 |
 | **4** | Extrêmes (ULS) et ancrage | Ancrage et accostage (CM 6 h + TD 6 h) | 12 h | — | R4 |
 | **5** | Structures tubulaires : section de tour, effort dans une entretoise, SCF et domaine de validité | Ancrage et accostage (TD 8 h) | 8 h | **≈ 5 h** — fin du second passage de l'atelier (point 1, ≈ 3 h : sections FLS/ULS au-delà de celle traitée en séance) + boucle de dimensionnement (point 2, ≈ 2 h) à la maison ; le lancement du second passage sur vos propres données se fait en séance | R5 |
 | **6** | Synthèse commune des trois groupes et soutenance | Ancrage et accostage (TD 4 h) | 4 h | — | Soutenance |
