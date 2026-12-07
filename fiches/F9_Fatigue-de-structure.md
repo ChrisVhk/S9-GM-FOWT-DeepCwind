@@ -106,7 +106,7 @@ Exemples **fictifs** (calculs du master, classe D en air, `log ā₁ = 12,164`, 
   la même étendue répétée un an à 3,2·10⁶ cycles épuiserait la courbe en environ cinq mois et demi.
 - **Milieu** : en eau de mer protégée, la même étendue donne `N ≃ 5,8·10⁵` cycles : un facteur 2,5 de moins qu'en air.
 - **Épaisseur** : à `m = 3`, un nœud de 50 mm, de `t_ref = 32` mm et `k = 0,25`, perd `1 − 0,894³ ≃ 28 %` de durée de vie par rapport à 32 mm.
-- **Coude** : pour `6,3·10⁸` cycles (vingt ans à 1 Hz), la courbe à deux pentes donne environ 23,0 MPa ; une droite de pente 4 forcée par le point `(10⁷ ; 52,6)` donne 18,7 MPa. Le choix de courbe pèse, il faut le dire.
+- **Coude** : pour le nombre de cycles de vingt ans à 1 Hz, bien au-delà du coude, on peut lire l'étendue admissible sur la courbe à deux pentes, ou sur une droite de pente 4 forcée par le point du coude. La droite unique descend plus vite que la seconde branche (pente 5) : elle donne une étendue admissible plus faible, donc une section plus épaisse. Le choix de courbe pèse, il faut le dire.
 - **DEL** : 60 cycles d'étendue 100 MPa en `T_sim = 600` s, `f_e = 1` Hz (`n_e = 600`) donnent `S_e = 100·(60/600)^{1/m} = 46,4 ; 56,2 ; 63,1` MPa pour `m = 3 ; 4 ; 5`.
 - **Contrôle du nombre de cycles** : une houle de période 10 s impose environ `3,2·10⁶` cycles par an, `6,3·10⁷` en vingt ans.
 - **Histogramme fictif de cinq blocs** (illustration des écarts, non une méthode) : courbe à deux pentes `D ≃ 0,90` ; pente unique prolongée `D ≃ 2,96` ; cycles sous la limite négligés `D ≃ 0,13`.
