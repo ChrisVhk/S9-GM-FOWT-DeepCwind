@@ -148,7 +148,7 @@ A, I, W = structure.section_tubulaire(D, t_paroi)
 SCF = 2                                                  # hypothèse d'avant-projet (étape 0 de l'atelier tour)
 M_TOUR, M_LIGNE, F_EQ = <votre exposant m>, <votre exposant m de la ligne>, <votre f_eq (Hz)>
 T_TRANS, T_REF = <votre valeur>, <votre épaisseur de référence (mm)>
-DFF, SERVICE = <votre DFF>, <votre durée de service (ans)>           # imposés en séance (voir l'étape 4)
+DFF, SERVICE = <votre DFF>, <votre durée de service (ans)>           # justifiés par vous avec la norme (voir l'étape 4)
 SN = dict(log_a1=<votre log ā1>, m1=<votre pente m1>, log_a2=<votre log ā2>, m2=<votre pente m2>,
           n_coude=<votre nombre de cycles au coude>, k=<votre exposant d'épaisseur k>,
           source="<votre source S-N (norme, tableau, page)>")
